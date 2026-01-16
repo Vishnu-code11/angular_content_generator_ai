@@ -1,0 +1,48 @@
+<div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-6xl mx-auto">
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-bold text-gray-900 mb-4">AI Content Generator</h1>
+      <p class="text-lg text-gray-600">Generate product cards and website summaries using AI</p>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="mb-8">
+      <div class="border-b border-gray-200">
+        <nav class="-mb-px flex space-x-8" aria-label="Tabs">
+          <button
+            (click)="activeTab = 'product'"
+            [class.text-indigo-600]="activeTab === 'product'"
+            [class.border-indigo-500]="activeTab === 'product'"
+            [class.text-gray-500]="activeTab !== 'product'"
+            [class.border-transparent]="activeTab !== 'product'"
+            class="whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm hover:text-gray-700 hover:border-gray-300"
+          >
+            Product Card Generator
+          </button>
+          <button
+            (click)="activeTab = 'summarizer'"
+            [class.text-indigo-600]="activeTab === 'summarizer'"
+            [class.border-indigo-500]="activeTab === 'summarizer'"
+            [class.text-gray-500]="activeTab !== 'summarizer'"
+            [class.border-transparent]="activeTab !== 'summarizer'"
+            class="whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm hover:text-gray-700 hover:border-gray-300"
+          >
+            Website Summarizer
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Tab Content -->
+    @if (activeTab === 'product') {
+    <div>
+      <app-product></app-product>
+    </div>
+    } @if (activeTab === 'summarizer') {
+    <div>
+      <app-summary-card></app-summary-card>
+    </div>
+    }
+  </div>
+</div>
