@@ -3,12 +3,13 @@ const express = require("express");
 const axios = require("axios");
 const cheerio = require("cheerio");
 const cors = require("cors");
+const { environments } = require("../environments/environment.development");
 
 const app = express();
 app.use(express.json());
 app.use(cors());
 
-const genAI = new GoogleGenerativeAI('AIzaSyDeL-5A4Vt_PXQ3q9u5IdqC27iW2WNaGAI');
+const genAI = new GoogleGenerativeAI(environments.geminiApiKey);
 
 app.post("/summarize", async (req, res) => {
   const { url } = req.body;
